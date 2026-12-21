@@ -1,0 +1,4 @@
+github.com/toulminhq/toulmin/go v1.0.0 h1:bvUT77zSDZjUF7vVIFlSJDt2fjyXEHl/14+G/oVRMKA=
+github.com/toulminhq/toulmin/go v1.0.0/go.mod h1:izx6oZSQP24qybMLx7wJE+pMd41KaXJfvAEu6/iYbTY=
+go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
