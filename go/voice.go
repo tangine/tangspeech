@@ -37,10 +37,10 @@ type Transcriber struct {
 func NewTranscriber() *Transcriber { return &Transcriber{} }
 
 func (t *Transcriber) start() error {
-	if os.Getenv("TANGOSPEECH_MODEL") == "" {
-		return errors.New("set TANGOSPEECH_MODEL to the local model root containing whisper-large-v3")
+	if os.Getenv("TANGSPEECH_MODEL") == "" {
+		return errors.New("set TANGSPEECH_MODEL to the local model root containing whisper-large-v3")
 	}
-	python := os.Getenv("TANGOSPEECH_PYTHON")
+	python := os.Getenv("TANGSPEECH_PYTHON")
 	if python == "" {
 		python = "python3"
 		if runtime.GOOS == "windows" {
@@ -59,7 +59,7 @@ func (t *Transcriber) start() error {
 		return err
 	}
 	if err = cmd.Start(); err != nil {
-		return fmt.Errorf("start TANGOSPEECH_PYTHON: %w", err)
+		return fmt.Errorf("start TANGSPEECH_PYTHON: %w", err)
 	}
 	t.cmd, t.input, t.output = cmd, input, json.NewDecoder(out)
 	return nil

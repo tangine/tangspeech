@@ -1,8 +1,8 @@
 package speech
 
-import tm "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import tm "github.com/tangine/tangine/go/pkg/tangine"
 
-// Funcs exposes local transcription as a TANGO action.
+// Funcs exposes local transcription as a TANGDOWN action.
 var Funcs = tm.Registry{"Transcribe": {Fn: Transcribe, Usage: "in: {path: string}\nout: {segments: any, model: string}"}}
 
 // Transcribe transcribes one file. Reuse a Transcriber for a queue of recordings.

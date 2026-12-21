@@ -75,7 +75,7 @@ def turns_for(audio, segmenter, encoder, bank):
 
 
 def load():
-    root = Path(os.environ["TANGOSPEECH_MODEL"]).resolve(strict=True)
+    root = Path(os.environ["TANGSPEECH_MODEL"]).resolve(strict=True)
     path = root / "whisper-large-v3"
     for name in ("config.json", "model.bin", "preprocessor_config.json", "tokenizer.json", "vocabulary.json"):
         if not (path / name).is_file():

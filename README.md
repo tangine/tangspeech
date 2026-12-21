@@ -1,18 +1,18 @@
-# tangospeech
+# tangspeech
 
-[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/toulminhq/tangospeech/releases)
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangspeech/releases)
 
-TANGO와 Go에서 한국어 녹음을 로컬로 전사합니다. 내장 Python 워커가 디스크에서 녹음을 읽고 밀리초 단위 시점과 UTF-8 발화를 반환합니다. 호출 사이에도 모델을 메모리에 유지하며 음성과 전사문을 외부 API로 보내지 않습니다.
+TANGDOWN와 Go에서 한국어 녹음을 로컬로 전사합니다. 내장 Python 워커가 디스크에서 녹음을 읽고 밀리초 단위 시점과 UTF-8 발화를 반환합니다. 호출 사이에도 모델을 메모리에 유지하며 음성과 전사문을 외부 API로 보내지 않습니다.
 
 ## 작업 환경 준비
 
 Go 1.27.5 이상, 64비트 Python 3.12와 전용 가상 환경이 필요합니다. Windows PowerShell에서 저장소 루트로 이동해 실행합니다.
 
 ```powershell
-py -3.12 -m venv "$HOME\tangospeech-env"
-$env:TANGOSPEECH_PYTHON = "$HOME\tangospeech-env\Scripts\python.exe"
-& $env:TANGOSPEECH_PYTHON -m pip install -r requirements.txt
-$env:TANGOSPEECH_MODEL = "D:\Models\speech"
+py -3.12 -m venv "$HOME\tangspeech-env"
+$env:TANGSPEECH_PYTHON = "$HOME\tangspeech-env\Scripts\python.exe"
+& $env:TANGSPEECH_PYTHON -m pip install -r requirements.txt
+$env:TANGSPEECH_MODEL = "D:\Models\speech"
 ```
 
 Linux에서는 가상 환경의 `bin/python`을 사용하고 같은 환경 변수 두 개를 설정합니다. 인터프리터를 지정하지 않으면 Windows는 `python`, 나머지는 `python3`을 실행합니다. 인터프리터와 실행 환경, 모델 디렉터리는 신뢰할 수 있는 로컬 환경에서 관리하세요.
@@ -40,7 +40,7 @@ CPU 주소 공간을 줄이기 위해 기본값은 `CT2_USE_MKL=0`입니다. 메
 저장소에서 `cd go` 다음에 `go test ./...`을 실행합니다. 앱에서는 대기열마다 워커 하나를 재사용합니다.
 
 ```go
-import speech "github.com/toulminhq/tangospeech/go"
+import speech "github.com/tangine/tangspeech/go"
 
 func transcribe(path string) ([]speech.Segment, string, error) {
     w := speech.NewTranscriber()
@@ -49,7 +49,7 @@ func transcribe(path string) ([]speech.Segment, string, error) {
 }
 ```
 
-여러 녹음을 전사할 때는 생성과 정리를 반복문 밖에서 처리합니다. 각 호출은 구간, 엔진 식별자, 오류를 반환합니다. TANGO의 `speech.Funcs`에 등록된 `Transcribe`는 `path`를 받아 `segments`와 `model`을 반환합니다. 단독 동작은 호출마다 워커를 새로 시작합니다.
+여러 녹음을 전사할 때는 생성과 정리를 반복문 밖에서 처리합니다. 각 호출은 구간, 엔진 식별자, 오류를 반환합니다. TANGDOWN의 `speech.Funcs`에 등록된 `Transcribe`는 `path`를 받아 `segments`와 `model`을 반환합니다. 단독 동작은 호출마다 워커를 새로 시작합니다.
 
 ## 운영 시 제약
 

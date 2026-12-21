@@ -1,7 +1,7 @@
 package speech
 
 import (
-	tm "github.com/toulminhq/toulmin/go/pkg/toulmin"
+	tm "github.com/tangine/tangine/go/pkg/tangine"
 	"testing"
 )
 

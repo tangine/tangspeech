@@ -1,4 +1,4 @@
-tangospeech
+tangspeech
 Copyright (c) 2026 park-jun-woo
 
 The Go library and embedded Python source are provided under the MIT License.
@@ -8,9 +8,9 @@ weights and runtime binaries before redistribution.
 
 Go dependencies
 ---------------
-github.com/toulminhq/toulmin/go v1.0.0 (MIT)
+github.com/tangine/tangine/go v1.0.0 (MIT)
 Copyright (c) 2026 park-jun-woo
-https://github.com/toulminhq/toulmin
+https://github.com/tangine/tangine
 
 go.yaml.in/yaml/v3 v3.0.6 (indirect)
 The YAML module uses MIT for the libyaml port and Apache-2.0 for other
