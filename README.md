@@ -29,7 +29,7 @@ D:\Models\speech\
   titan.onnx     (optional)
 ```
 
-For two-speaker calls, install both optional files. Use `model.onnx` from the [sherpa-onnx pyannote segmentation archive](https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2) as `seg.onnx`, and a [sherpa-onnx compatible TitaNet-S speaker embedding model](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models) as `titan.onnx`. Both files need sherpa-onnx metadata. Check model terms before use or redistribution.
+For two-speaker calls, install both optional files. Use `model.onnx` from the [sherpa-onnx pyannote segmentation archive](https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2) as `seg.onnx`, and a [sherpa-onnx compatible TitaNet-S speaker embedding model](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models) as `titan.onnx`. Use the 16 kHz, seven-class pyannote model and the 80-bin TitaNet-S model with a 192-dimensional `embs` output. The worker reads both directly through ONNX Runtime. Providing just one file is an error. Check model terms before use or redistribution.
 
 To reduce CPU address-space usage, the worker defaults to `CT2_USE_MKL=0`. On memory-limited CPUs, use a [pre-quantized INT8 conversion](https://huggingface.co/ellisd/faster-whisper-large-v3-int8/tree/main) in the same directory layout. Converting full weights at startup can exceed a process memory limit even when the final model fits. Review the provenance of third-party weights before installing.
 
@@ -54,7 +54,7 @@ Move construction and cleanup outside the loop when transcribing multiple record
 - M4A, MP3 and WAV are decoded with PyAV. The worker buffers one recording at a time. The timeout is two hours per request. Loss of a worker causes an error; the next request starts a fresh worker.
 - The worker selects FP16 on CUDA and INT8 on CPU. CUDA requires compatible CTranslate2, cuBLAS and cuDNN installations. To force CPU, set `CUDA_VISIBLE_DEVICES=-1` before launch.
 - The language is Korean. Whisper voice activity detection can skip quiet speech. Silence can produce an empty result.
-- With diarization, the longest overlapping speaker turn determines the segment label. `speaker_A` and `speaker_B` are local to the recording. Without a match, the speaker is `unknown`. Names, commitments, numbers and overlapping speech need review against the original audio.
+- The two-party mode uses 10-second windows every 2 seconds. It aligns local speaker identities across windows with TitaNet-S, then votes on speech regions every 10 ms. Word timestamps split a Whisper segment when the label changes. A speaker must cover at least 15% of a word and 60% of its matched speech. Ambiguous words remain unknown. These are overlap thresholds, not confidence estimates. `speaker_A` and `speaker_B` are local to the recording. Without a match, the speaker is `unknown`. Names, commitments, numbers and overlapping speech need review against the original audio.
 
 ## Contributors
 

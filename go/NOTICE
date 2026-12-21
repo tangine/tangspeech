@@ -35,7 +35,7 @@ Python inference dependencies (installed separately)
 faster-whisper 1.2.1 (MIT) https://github.com/SYSTRAN/faster-whisper
 CTranslate2 4.9.4 (MIT) https://github.com/OpenNMT/CTranslate2
 PyAV 16.1.0 (BSD-3-Clause) https://github.com/PyAV-Org/PyAV
-sherpa-onnx and sherpa-onnx-core 2.0.4 (Apache-2.0)
-https://github.com/k2-fsa/sherpa-onnx
+ONNX Runtime (MIT) https://github.com/microsoft/onnxruntime
+NumPy (BSD-3-Clause) https://github.com/numpy/numpy
 
 FFmpeg library licensing depends on the build used by PyAV.
