@@ -1,5 +1,7 @@
 # tangospeech
 
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/toulminhq/tangospeech/releases)
+
 TANGO와 Go에서 한국어 녹음을 로컬로 전사합니다. 내장 Python 워커가 디스크에서 녹음을 읽고 밀리초 단위 시점과 UTF-8 발화를 반환합니다. 호출 사이에도 모델을 메모리에 유지하며 음성과 전사문을 외부 API로 보내지 않습니다.
 
 ## 작업 환경 준비
