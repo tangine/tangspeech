@@ -40,7 +40,7 @@ CPU 주소 공간을 줄이기 위해 기본값은 `CT2_USE_MKL=0`입니다. 메
 저장소에서 `cd go` 다음에 `go test ./...`을 실행합니다. 앱에서는 대기열마다 워커 하나를 재사용합니다.
 
 ```go
-import speech "github.com/tangine/tangspeech/go"
+import speech "github.com/tangine/tangspeech/go/pkg/speech"
 
 func transcribe(path string) ([]speech.Segment, string, error) {
     w := speech.NewTranscriber()
